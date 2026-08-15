@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-font-size="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeFlow - Accessible & Modern Blood Donor Platform</title>
+  <meta name="description" content="LifeFlow connects blood donors with patients in urgent need. Register as a donor, check your eligibility, and submit emergency blood requests in an accessible and user-friendly portal.">
+  <link rel="stylesheet" href="src/style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+
+  <!-- Screen Reader Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to Main Content</a>
+
+  <!-- ARIA Live region for dynamic audio announcements -->
+  <div id="sr-announcer" class="a11y-live-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Grid Layout -->
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon" aria-hidden="true">
+          <!-- Stylized heart/blood drop SVG -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <a href="#dashboard-panel" class="logo-text">Life<span>Flow</span></a>
+      </div>
+
+      <!-- Navigation links matching panel IDs -->
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#dashboard-panel" class="active" aria-current="page">Dashboard</a></li>
+          <li><a href="#find-donors">Find Donors</a></li>
+          <li><a href="#register-donor">Register to Donate</a></li>
+          <li><a href="#requests-board">Emergency Requests</a></li>
+          <li><a href="#eligibility-quiz">Eligibility Checker</a></li>
+        </ul>
+      </nav>
+
+      <!-- Accessibility Toolbar -->
+      <div class="a11y-panel" aria-label="Accessibility Settings">
+        <div class="control-group">
+          <span class="control-label" id="theme-lbl">Theme</span>
+          <button class="a11y-btn theme-btn active" data-val="dark" aria-labelledby="theme-lbl" aria-label="Dark theme">Dark</button>
+          <button class="a11y-btn theme-btn" data-val="light" aria-labelledby="theme-lbl" aria-label="Light theme">Light</button>
+          <button class="a11y-btn theme-btn" data-val="high-contrast" aria-labelledby="theme-lbl" aria-label="High contrast theme">Contrast</button>
+        </div>
+        <div class="control-group">
+          <span class="control-label" id="font-lbl">Text Size</span>
+          <button class="a11y-btn size-btn" data-val="small" aria-labelledby="font-lbl" aria-label="Small text">A-</button>
+          <button class="a11y-btn size-btn active" data-val="medium" aria-labelledby="font-lbl" aria-label="Medium text">A</button>
+          <button class="a11y-btn size-btn" data-val="large" aria-labelledby="font-lbl" aria-label="Large text">A+</button>
+          <button class="a11y-btn size-btn" data-val="xlarge" aria-labelledby="font-lbl" aria-label="Extra large text">A++</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT LANDMARK -->
+    <main id="main-content" tabindex="-1">
+      
+      <!-- ==========================================
+           1. DASHBOARD PANEL
+           ========================================== -->
+      <section id="dashboard-panel" class="page-panel active" aria-labelledby="heading-dashboard">
+        <!-- Hero Banner Card -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="badge" role="status">
+              <span class="pulse-indicator" aria-hidden="true" style="width: 8px; height: 8px; background: #ff5252; border-radius:50%; display:inline-block; animation: pulse-glow 1.5s infinite;"></span>
+              Urgent Need: O- & A+ Blood Required Today
+            </span>
+            <h1 id="heading-dashboard" class="hero-title">Every Drop Saves Lives. <span>Start Flowing.</span></h1>
+            <p class="hero-description">
+              LifeFlow is an inclusive, accessible portal connecting local blood donors with patients and hospitals in real time. Register to volunteer or search active clinics near you.
+            </p>
+            <div class="cta-group">
+              <a href="#register-donor" class="btn btn-primary cta-btn-link">Become a Donor</a>
+              <a href="#requests-board" class="btn btn-secondary cta-btn-link">View Urgent Requests</a>
+            </div>
+          </div>
+          <div class="hero-ill-container">
+            <img src="src/assets/hero.jpg" alt="Stylized illustration showing connection pulse lines and a red heart drop" class="hero-illustration">
+          </div>
+        </div>
+
+        <!-- Key Analytics Row -->
+        <h2 class="sr-only">Key Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-title">Registered Donors</span>
+            <span class="stat-value" id="stat-total-donors">0</span>
+            <span class="stat-meta">Active community volunteers</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Open Requests</span>
+            <span class="stat-value" id="stat-active-requests">0</span>
+            <span class="stat-meta">Pending emergency matches</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Urgent Alerts</span>
+            <span class="stat-value" id="stat-urgent-requests" style="color: #ff5252;">0</span>
+            <span class="stat-meta">Critical cases this week</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Blood Units Needed</span>
+            <span class="stat-value" id="stat-blood-units">0</span>
+            <span class="stat-meta">Volume required in pints/units</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Estimated Lives Saved</span>
+            <span class="stat-value" id="stat-lives-saved" style="color: #41c300;">0</span>
+            <span class="stat-meta">Through volunteer contributions</span>
+          </div>
+        </div>
+
+        <!-- Inventory Levels visualizer -->
+        <section class="inventory-section" aria-labelledby="heading-inventory">
+          <div class="section-header">
+            <h2 id="heading-inventory" class="section-title">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="var(--primary)" aria-hidden="true" style="display:inline-block; vertical-align:middle;">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+              </svg>
+              Estimated Blood Bank Inventory Status
+            </h2>
+            <p style="color: var(--text-muted); font-size: var(--font-sm);">Based on registered eligible donor listings</p>
+          </div>
+          <div class="inventory-grid" id="inventory-grid">
+            <!-- Dynamically populated inventory bars -->
+          </div>
+        </section>
+      </section>
+
+      <!-- ==========================================
+           2. FIND DONORS PANEL
+           ========================================== -->
+      <section id="find-donors" class="page-panel" aria-labelledby="heading-find-donors">
+        <div class="search-filter-panel">
+          <h1 id="heading-find-donors" class="form-title" style="text-align: left; margin-bottom: 8px;">Find Blood Donors</h1>
+          <p style="color: var(--text-muted); margin-bottom: 24px;">Filter our volunteer database to find active donors by blood type and medical area.</p>
+          
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="search-donor-location" class="form-label">Search Location</label>
+              <input type="text" id="search-donor-location" class="input-control" placeholder="Enter neighborhood or hospital clinic area...">
+            </div>
+            
+            <div class="form-group">
+              <label for="filter-donor-blood" class="form-label">Blood Group</label>
+              <select id="filter-donor-blood" class="input-control">
+                <option value="">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="justify-content: flex-end;">
+              <button class="btn btn-primary" onclick="document.getElementById('search-donor-location').value = ''; document.getElementById('filter-donor-blood').value = ''; document.dispatchEvent(new Event('DOMContentLoaded'));" style="width: 100%; height: 50px;">Clear Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="sr-only">Matching Volunteer Donors</h2>
+        <div class="results-grid" id="donor-results-grid">
+          <!-- Dynamic cards injected here -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           3. REGISTER DONOR PANEL
+           ========================================== -->
+      <section id="register-donor" class="page-panel" aria-labelledby="heading-register-donor">
+        <div class="form-panel-wrapper">
+          <h1 id="heading-register-donor" class="form-title">Join as a Volunteer Donor</h1>
+          <p class="form-subtitle">Register your details below. You will be listed in our searchable index to support patient matches in your neighborhood.</p>
+          
+          <form id="donor-register-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-name" class="form-label">Full Name <span style="color:var(--primary);">*</span></label>
+                <input type="text" id="reg-name" name="name" class="input-control" required placeholder="e.g. Alex Carter" aria-describedby="error-reg-name">
+                <span class="validation-error" id="error-reg-name" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="reg-blood" class="form-label">Blood Group <span style="color:var(--primary);">*</span></label>
+                <select id="reg-blood" name="bloodGroup" class="input-control" required aria-describedby="error-reg-blood">
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+                <span class="validation-error" id="error-reg-blood" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-age" class="form-label">Age <span style="color:var(--primary);">*</span></label>
+                <input type="number" id="reg-age" name="age" class="input-control" required min="17" max="80" placeholder="Minimum age is 17" aria-describedby="error-reg-age">
+                <span class="validation-error" id="error-reg-age" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="reg-gender" class="form-label">Gender <span style="color:var(--primary);">*</span></label>
+                <select id="reg-gender" name="gender" class="input-control" required aria-describedby="error-reg-gender">
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <span class="validation-error" id="error-reg-gender" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label for="reg-location" class="form-label">Primary Medical Area / Neighborhood <span style="color:var(--primary);">*</span></label>
+              <select id="reg-location" name="location" class="input-control" required aria-describedby="error-reg-location">
+                <option value="">Select Location</option>
+                <option value="City Central Hospital Area">City Central Hospital Area</option>
+                <option value="Northside Medical Center Clinic">Northside Medical Center Clinic</option>
+                <option value="East End Community Clinic">East End Community Clinic</option>
+                <option value="Westside General Hospital">Westside General Hospital</option>
+              </select>
+              <span class="validation-error" id="error-reg-location" role="alert"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-phone" class="form-label">Contact Number <span style="color:var(--primary);">*</span></label>
+                <input type="tel" id="reg-phone" name="phone" class="input-control" required placeholder="+1 (555) 000-0000" aria-describedby="error-reg-phone">
+                <span class="validation-error" id="error-reg-phone" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="reg-email" class="form-label">Email Address <span style="color:var(--primary);">*</span></label>
+                <input type="email" id="reg-email" name="email" class="input-control" required placeholder="name@domain.com" aria-describedby="error-reg-email">
+                <span class="validation-error" id="error-reg-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label for="reg-last-donated" class="form-label">Date of Last Donation (leave blank if first time)</label>
+              <input type="date" id="reg-last-donated" name="lastDonated" class="input-control">
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Submit Registration</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           4. EMERGENCY REQUESTS PANEL
+           ========================================== -->
+      <section id="requests-board" class="page-panel" aria-labelledby="heading-requests">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; flex-wrap:wrap; gap:16px;">
+          <div>
+            <h1 id="heading-requests" class="form-title" style="text-align:left; margin-bottom:4px;">Emergency Request Board</h1>
+            <p style="color: var(--text-muted);">View ongoing blood requirements from local hospitals and patient families. Assist if you can.</p>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('request-form-modal-overlay').classList.add('active'); document.getElementById('request-form-modal-overlay').querySelector('.modal-content').focus();">Create Urgent Request</button>
+        </div>
+
+        <div class="results-grid" id="requests-board-grid">
+          <!-- Injected Request Cards -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           5. ELIGIBILITY QUIZ PANEL
+           ========================================== -->
+      <section id="eligibility-quiz" class="page-panel" aria-labelledby="heading-eligibility">
+        <div class="quiz-container">
+          <h1 id="heading-eligibility" class="form-title">Donor Eligibility Checker</h1>
+          <p class="form-subtitle" style="margin-bottom:16px;">Take this quick quiz to verify if you meet standard guidelines for blood donation today.</p>
+          
+          <div class="quiz-progress-bar" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <div id="quiz-questions-container">
+            <!-- JavaScript dynamically renders steps here -->
+          </div>
+
+          <div class="quiz-results-screen" id="quiz-results-screen">
+            <div class="quiz-results-icon" aria-hidden="true"></div>
+            <h2 class="quiz-results-title">Outcome Title</h2>
+            <div class="quiz-results-text">Outcome description.</div>
+            
+            <div id="quiz-reasons-list" style="margin-bottom:24px;"></div>
+            
+            <button class="btn btn-secondary" id="quiz-reset-btn">Retake Checker</button>
+          </div>
+
+          <div class="quiz-nav-footer" id="quiz-nav-footer">
+            <button class="btn btn-secondary" id="quiz-prev-btn" disabled>Previous</button>
+            <button class="btn btn-primary" id="quiz-next-btn" disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER AND COMPLEMENTARY ELEMENTS
+         ========================================== -->
+    <footer>
+      <p>&copy; 2026 LifeFlow Portal. Designed for visual excellence and premium accessibility.</p>
+      <p>Need support? Contact us at <a href="mailto:support@lifeflow.org">support@lifeflow.org</a></p>
+    </footer>
+
+  </div>
+
+  <!-- Dynamic Modal: Contact Info Detail Dialog -->
+  <div class="modal-overlay" id="contact-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" tabindex="-1">
+    <div class="modal-content" tabindex="0">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">&times;</button>
+      <h2 id="modal-title" class="form-title" style="text-align:left; margin-bottom:16px;">Contact Information</h2>
+      <div id="modal-details">
+        <!-- Injected Contact Info -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Modal: Request Form Dialog -->
+  <div class="modal-overlay" id="request-form-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-req-title" aria-hidden="true" tabindex="-1">
+    <div class="modal-content" style="max-width: 600px;" tabindex="0">
+      <button class="modal-close-btn" onclick="document.getElementById('request-form-modal-overlay').classList.remove('active');" aria-label="Close dialog">&times;</button>
+      <h2 id="modal-req-title" class="form-title" style="text-align:left; margin-bottom:16px;">Create Blood Request</h2>
+      
+      <form id="blood-request-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="req-patientName" class="form-label">Patient Name <span style="color:var(--primary);">*</span></label>
+            <input type="text" id="req-patientName" name="patientName" class="input-control" required placeholder="e.g. John Doe" aria-describedby="error-req-patientName">
+            <span class="validation-error" id="error-req-patientName" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="req-bloodGroup" class="form-label">Required Blood Group <span style="color:var(--primary);">*</span></label>
+            <select id="req-bloodGroup" name="bloodGroup" class="input-control" required aria-describedby="error-req-bloodGroup">
+              <option value="">Select Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+            <span class="validation-error" id="error-req-bloodGroup" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="req-units" class="form-label">Units Needed (Pints) <span style="color:var(--primary);">*</span></label>
+            <input type="number" id="req-units" name="units" class="input-control" required min="1" max="10" placeholder="e.g. 2" aria-describedby="error-req-units">
+            <span class="validation-error" id="error-req-units" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="req-urgency" class="form-label">Urgency Level <span style="color:var(--primary);">*</span></label>
+            <select id="req-urgency" name="urgency" class="input-control" required aria-describedby="error-req-urgency">
+              <option value="">Select Urgency</option>
+              <option value="Critical">Critical (Immediate)</option>
+              <option value="Urgent">Urgent (Within 24h)</option>
+              <option value="Normal">Normal</option>
+            </select>
+            <span class="validation-error" id="error-req-urgency" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="req-hospitalName" class="form-label">Hospital Name <span style="color:var(--primary);">*</span></label>
+            <input type="text" id="req-hospitalName" name="hospitalName" class="input-control" required placeholder="e.g. City General Hospital" aria-describedby="error-req-hospitalName">
+            <span class="validation-error" id="error-req-hospitalName" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="req-location" class="form-label">Hospital Location Area <span style="color:var(--primary);">*</span></label>
+            <select id="req-location" name="location" class="input-control" required aria-describedby="error-req-location">
+              <option value="">Select Location</option>
+              <option value="City Central Hospital Area">City Central Hospital Area</option>
+              <option value="Northside Medical Center Clinic">Northside Medical Center Clinic</option>
+              <option value="East End Community Clinic">East End Community Clinic</option>
+              <option value="Westside General Hospital">Westside General Hospital</option>
+            </select>
+            <span class="validation-error" id="error-req-location" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="req-phone" class="form-label">Contact Phone Number <span style="color:var(--primary);">*</span></label>
+            <input type="tel" id="req-phone" name="phone" class="input-control" required placeholder="+1 (555) 000-0000" aria-describedby="error-req-phone">
+            <span class="validation-error" id="error-req-phone" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="req-requiredBy" class="form-label">Required By Date <span style="color:var(--primary);">*</span></label>
+            <input type="date" id="req-requiredBy" name="requiredBy" class="input-control" required aria-describedby="error-req-requiredBy">
+            <span class="validation-error" id="error-req-requiredBy" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="req-notes" class="form-label">Additional Instructions / Case Notes</label>
+          <textarea id="req-notes" name="notes" class="input-control" rows="3" placeholder="Explain the condition or specific hospital entry guidelines..."></textarea>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('request-form-modal-overlay').classList.remove('active');">Cancel</button>
+          <button type="submit" class="btn btn-primary" onclick="if(validateForm(document.getElementById('blood-request-form'))) { document.getElementById('request-form-modal-overlay').classList.remove('active'); }">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+</body>
+</html>
